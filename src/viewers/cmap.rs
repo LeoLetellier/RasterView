@@ -974,16 +974,19 @@ mod tests {
         let ci = ColorInterpretation::default();
         let img = ci.panchro_buffer_to_colorimage(buf);
 
-        assert_eq!(img.size, [3, 2]);
-        assert_eq!(img.pixels.len(), 6);
+        assert_eq!(img.resolution(), [3, 2]); // method, not field
+        assert_eq!(img.as_raw().len(), 6 * 4); // RGBA bytes, see note below
 
         let c = |p: [u8; 4]| Color32::from_rgba_unmultiplied(p[0], p[1], p[2], p[3]);
         let cm = &ci.colormap;
-        assert_eq!(img.pixels[0], c(cm.lut.get(0)));
-        assert_eq!(img.pixels[2], c(cm.lut.get(cm.lut.len() - 1)));
-        assert_eq!(img.pixels[3], c(cm.above));
-        assert_eq!(img.pixels[4], c(cm.below));
-        assert_eq!(img.pixels[5], c(cm.nan));
+        let px = |i: usize| img.as_raw()[i * 4..i * 4 + 4].to_vec();
+        let expect = |p: [u8; 4]| c(p).to_array().to_vec();
+
+        assert_eq!(px(0), expect(cm.lut.get(0)));
+        assert_eq!(px(2), expect(cm.lut.get(cm.lut.len() - 1)));
+        assert_eq!(px(3), expect(cm.above));
+        assert_eq!(px(4), expect(cm.below));
+        assert_eq!(px(5), expect(cm.nan));
     }
 
     #[test]
@@ -995,8 +998,10 @@ mod tests {
         let img = ci.panchro_buffer_to_colorimage(Buffer::new((2, 1), vec![10.0f32, 20.0]));
         let n = ci.colormap.lut.len();
         let c = |p: [u8; 4]| Color32::from_rgba_unmultiplied(p[0], p[1], p[2], p[3]);
-        assert_eq!(img.pixels[0], c(ci.colormap.lut.get(n - 1)));
-        assert_eq!(img.pixels[1], c(ci.colormap.lut.get(0)));
+
+        assert_eq!(img.resolution(), [2, 1]);
+        assert_eq!(img[(0, 0)], c(ci.colormap.lut.get(n - 1))); // min value -> last LUT entry (inverted)
+        assert_eq!(img[(1, 0)], c(ci.colormap.lut.get(0))); // max value -> first LUT entry (inverted)
     }
 
     // ---------- normalize_buffer_minmax_db ----------

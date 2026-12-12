@@ -11,8 +11,8 @@
 * **GDAL raster support**: open `GTiff`, `ENVI`, `ROIPAC` files and more... If it is a raster it will open (190 drivers available in the bundled version).
 * **Raster information**: display the metadata of your raster. Handy.
 * **Fast display**: compiled rendering operations and tile caching allows seemless raster exploration. For very large rasters, consider creating overviews using GDAL (`gdaladdo` command) before opening the raster in the application, or convert the file to `COG` format. ``#WIP``
-* [**Standard color palettes**](./resources/colormaps/README.md): use perceptually perceptive colormaps for intuitive color rendering. ``#WIP``
-* **Cube exploration**: display per pixel profiles along all bands, usefull to explore time series. ``#TODO``
+* [**Standard color palettes**](./resources/colormaps/README.md): use perceptually perceptive colormaps for intuitive color rendering.
+* **Cube exploration**: display per pixel profiles along all bands, usefull to explore time series.
 * **Raw rasters**: simulate rasters from 2D arrays on disk, given dimensions. ``#WIP``
 
 
@@ -21,7 +21,7 @@
 - [x] separate loaded raster from view parameters
 - [x] allow alternatively for loading 2d arrays with user given size and format type
 - [x] Fix view parameters with user inputs
-- [ ] Fix value range
+- [x] Fix value range
 - [x] Fix invert cmap for min max colors
 - [ ] Clean parameters export to user
 - [ ] Add keybindings
@@ -30,16 +30,21 @@
 - [x] Invert y-axis display
 - [x] Add resolution to main dataset metadata display
 - [x] Show all file system info
-- [ ] Implement loading spinner and stats waiting
+- [x] Implement loading spinner and stats waiting
 - [x] Add clap cli cmd
 - [x] Organize parameters panel
 - [x] Make button and forms wrapper
 - [ ] Workaround for loading complex dtype (Rust gdal limitation)
 - [ ] Save screenshot of current view (view + colorbar, need own module)
-- [ ] Add index view mode (multi-band raster)
+- DROP: Add index view mode (multi-band raster)
 - [ ] Switch cache call to quadtree to enable coarse filling
-- [ ] Add sqrt, log, gamma, histo eq conversions, dB valid only for positive data
+- DROP: Add sqrt, log, gamma, histo eq conversions, dB valid only for positive data
 - [ ] Add symmetric value to cmap, with phase should be -pi;+pi
+- [ ] Test headless server via ssh
+- [ ] Time serie export paste/csv
+- [ ] Add band description to band slider
+- [ ] Add to raster metadata panel: projection is projected, per band stats and histo when loaded
+- [ ] Fix refresh cache
 
 
 ## ❌ Out of Scope
